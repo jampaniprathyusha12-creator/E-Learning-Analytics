@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack | E-Learning Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="dashboard-shell">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">E</span>
+                <span>EduTrack</span>
+            </div>
+
+            <p class="side-heading">OVERVIEW</p>
+            <nav class="side-nav">
+                <a class="active" href="#dashboard"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+                <a href="#team"><i class="fa-regular fa-message"></i> Inbox</a>
+                <a href="#courses"><i class="fa-solid fa-book-open"></i> Lesson</a>
+                <a href="#tasks"><i class="fa-regular fa-clipboard"></i> Task</a>
+                <a href="#team"><i class="fa-solid fa-users"></i> Group</a>
+            </nav>
+
+            <div class="sidebar-art">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500" alt="Students learning">
+            </div>
+
+            <div class="sidebar-bottom">
+                <p class="side-heading">SETTING</p>
+                <a href="#dashboard"><i class="fa-solid fa-gear"></i> Setting</a>
+                <a href="#dashboard" class="logout"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-area" id="dashboard">
+
+            <header class="topbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="courseSearch" type="text" placeholder="Search your course....">
+                </div>
+
+                <div class="top-actions">
+                    <button class="round-icon" aria-label="Messages"><i class="fa-regular fa-envelope"></i></button>
+                    <button class="round-icon notification" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span></span>
+                    </button>
+                    <div class="top-profile">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+                        <div>
+                            <strong>Project Team</strong>
+                            <small>Student</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="premium-banner">
+                <div>
+                    <h1>Explore Your Learning Journey</h1>
+                    <p>Discover courses, improve your skills and achieve your goals.</p>
+                    <a href="#courses" class="banner-button">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500"
+                    alt="Students learning together">
+            </section>
+
+            <section class="overview-row">
+                <div class="progress-section">
+                    <div class="section-title">
+                        <h3>Progress</h3>
+                        <span>Learning overview</span>
+                    </div>
+                    <div class="progress-card">
+                        <div>
+                            <small>Registered Learners</small>
+                            <h2 id="totalUsers">--</h2>
+                            <span class="mini-label">Total learners</span>
+                        </div>
+                        <div class="mini-bars" aria-label="Learner activity illustration">
+                            <i style="height:35%"></i>
+                            <i style="height:65%"></i>
+                            <i style="height:48%"></i>
+                            <i style="height:90%"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="todo-section" id="tasks">
+                    <div class="section-title">
+                        <h3>To Do List</h3>
+                        <button id="addTask" class="add-task" title="Add a task"><i
+                                class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="todo-card">
+                        <div class="todo-top">
+                            <span class="task-percent">65%</span>
+                            <div>
+                                <small>Learning task</small>
+                                <strong>Review course lessons</strong>
+                            </div>
+                            <input type="checkbox" aria-label="Mark task complete">
+                        </div>
+                        <p>Keep making progress with your learning.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="courses-section" id="courses">
+                <div class="section-title">
+                    <h3>Running Courses</h3>
+                    <div class="course-controls">
+                        <span>Active</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="course-grid" id="courseGrid">
+                    <div class="loading">Loading courses...</div>
+                </div>
+            </section>
+
+            <section class="recent-section">
+                <div class="section-title">
+                    <h3>Recent Courses</h3>
+                    <a href="#courses">See all</a>
+                </div>
+                <div class="recent-course">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=150" alt="Online course">
+                    <div class="recent-info">
+                        <strong>Learning Analytics</strong>
+                        <small>Course performance and learner insights</small>
+                    </div>
+                    <span class="recent-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                    <a href="#courses" class="enroll-button">View Courses</a>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="right-panel">
+            <section class="profile-stat">
+                <div class="section-title">
+                    <h3>Statistic</h3>
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+
+                <div class="profile-photo-wrap">
+                    <img src="https://i.pravatar.cc/180?img=12" alt="Student profile">
+                    <span class="profile-percent" id="completionPercent">--%</span>
+                </div>
+                <h3 class="profile-name">Our Learners</h3>
+                <p class="profile-caption">Track learning progress and performance.</p>
+
+                <div class="stat-chart">
+                    <canvas id="quizChart"></canvas>
+                </div>
+
+                <div class="stat-summary">
+                    <div>
+                        <strong id="averageScore">--</strong>
+                        <small>Avg. quiz score</small>
+                    </div>
+                    <div>
+                        <strong id="completionValue">--%</strong>
+                        <small>Completion</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-panel" id="team">
+                <div class="section-title">
+                    <h3>Our Project Team</h3>
+                    <span class="team-count">5</span>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="Surya Teja">
+                    <div><strong>Surya Teja</strong><small>Team Member</small></div>
+                    <i class="fa-solid fa-circle-check team-check"></i>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://i.pravatar.cc/100?img=47" alt="Shanmukha Priya">
+                    <div><strong>Shanmukha Priya</strong><small>Team Member</small></div>
+                    <i class="fa-solid fa-circle-check team-check"></i>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://i.pravatar.cc/100?img=5" alt="Prathyusha">
+                    <div><strong>Prathyusha</strong><small>Team Member</small></div>
+                    <i class="fa-solid fa-circle-check team-check"></i>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://i.pravatar.cc/100?img=44" alt="Manvitha">
+                    <div><strong>Manvitha</strong><small>Team Member</small></div>
+                    <i class="fa-solid fa-circle-check team-check"></i>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://i.pravatar.cc/100?img=32" alt="Srimahi">
+                    <div><strong>Srimahi</strong><small>Team Member</small></div>
+                    <i class="fa-solid fa-circle-check team-check"></i>
+                </div>
+            </section>
+
+            <div class="team-footer">E-Learning Analytics Project</div>
+        </aside>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
